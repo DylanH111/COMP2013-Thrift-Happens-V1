@@ -16,6 +16,8 @@ interface ItemCardProps extends ClothingProduct {
     userQuantity: number,
     price: number,
   ) => void;
+  handledProductEdit: (product: ClothingProduct) => void;
+  handledDeleteProduct: (id:number) => void;
 }
 
 export default function ItemCard({
@@ -32,6 +34,8 @@ export default function ItemCard({
   remainQuantity,
   handleAdjustQuantityCounter,
   handleAddToCheckout,
+  handledProductEdit,
+  handledDeleteProduct,
 }: ItemCardProps) {
   return (
     <div className="ItemCard">
@@ -71,6 +75,24 @@ export default function ItemCard({
           disabled={remainQuantity <= 0}
         >
           {remainQuantity > 0 ? `Add to Checkout` : `Out of Stock`}
+        </button>
+        <button onClick={() => handledProductEdit({
+          id,
+          name,
+          image,
+          fit,
+          category,
+          color,
+          description,
+          size,
+          price,
+          quantity: remainQuantity,
+          itemQuantity: 0,
+        })}>
+          Edit
+        </button>
+        <button onClick={() => handledDeleteProduct(id)}>
+          Delete
         </button>
       </div>
     </div>
