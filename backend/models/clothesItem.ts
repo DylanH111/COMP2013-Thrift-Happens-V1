@@ -1,4 +1,4 @@
-import mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 //Create a new schema instance
 const clothesItemSchema = new mongoose.Schema({

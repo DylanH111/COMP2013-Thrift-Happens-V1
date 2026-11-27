@@ -1,16 +1,14 @@
 //Imports
-import express = require("express");
-import mongoose = require("mongoose");
-import cors = require("cors");
-import dotenv = require("dotenv");
-import ClothesItem = require("./models/clothesItem");
-import clothesData = require("./data.json");
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import "dotenv/config";
+import ClothesItem from "./models/clothesItem";
+import clothesData from "./data.json";
 
 //Main Variables
 const app = express();
 const PORT = 3000;
-
-dotenv.config();
 
 //Middleware
 app.use(cors());
@@ -32,7 +30,7 @@ app.patch("/data/:id", async (request, response) => {
             response.json(clothes);
         }
     }
-    catch (error){
+    catch {
         response.status(400).json({message: "Error updating"});
     }
 });
@@ -52,7 +50,7 @@ app.delete("/data/:id", async (request, response) => {
         }
     }
 
-    catch(error){
+    catch {
         response.status(500).json({message: "Error deleting clothes"});
     }
 });
@@ -65,7 +63,7 @@ app.post("/data", async(request, response) => {
 
         response.status(201).json(newClothes);
     }
-    catch (error) {
+    catch {
         response.status(400).json({message: "Error adding clothes"});
     }
 });
@@ -76,7 +74,7 @@ app.get("/data", async (request, response) => {
         const clothes = await ClothesItem.find();
         response.json(clothes);
     }
-    catch (error) {
+    catch {
         response.status(500).json({message: "Error finding clothes"});
     }
 });

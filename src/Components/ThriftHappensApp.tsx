@@ -1,12 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import type { ClothingProduct } from "../data/data";
 import ItemsContainer from "./ItemsContainer";
 import NavBar from "./NavBar";
 import CheckoutContainer from "./CheckoutContainer";
-
-interface ThriftHappensAppProps {
-  products: ClothingProduct[];
-}
 
 export interface ItemsContainerProps {
   products: ClothingProduct[];
@@ -48,14 +45,28 @@ export interface CheckoutContainerProps {
   handleEmptyCheckout: () => void;
 }
 
-export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
-  const [itemsQuantity, setItemsQuantity] = useState<ItemsQuantity[]>(
-    products.map((prod) => ({
-      id: prod.id,
-      userQuantity: 0,
-      remainQuantity: prod.quantity,
-    })),
-  );
+export default function ThriftHappensApp() {
+  const [products, setProducts] = useState<ClothingProduct[]>([]);
+
+  const [itemsQuantity, setItemsQuantity] = useState<ItemsQuantity[]>([]);
+  
+useEffect(() => {
+  axios.get<ClothingProduct[]>("http://localhost:3000/data")
+    .then((response) => {
+      setProducts(response.data);
+
+      setItemsQuantity(
+        response.data.map((prod) => ({
+          id: prod.id,
+          userQuantity: 0,
+          remainQuantity: prod.quantity,
+        })),
+      );
+    })
+    .catch(() => {
+      console.log("Error getting clothes");
+    });
+}, []);
 
   const [checkoutItems, setCheckoutItems] = useState<CheckoutItem[]>([]);
 
@@ -75,7 +86,7 @@ export default function ThriftHappensApp({ products }: ThriftHappensAppProps) {
                   : prev.userQuantity,
                 0,
               ),
-              remainQuantit: Math.max(
+              remainQuantity: Math.max(
                 prev.remainQuantity - delta <= remainQuantity
                   ? prev.remainQuantity - delta
                   : prev.remainQuantity,
